@@ -1,5 +1,7 @@
 # Todoist PHP API Library – Wiki
 
+_~Strike through text~ means it has yet to be implemented._
+
 ## [“Projects” methods and examples](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects#projects-methods-and-examples)
 
 * [Get all projects](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects#get-all-projects)
@@ -8,7 +10,7 @@
 * [Update a project](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects#update-actually-rename-a-project)
 * [Delete a project](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects#delete-a-project)
 
-## “Tasks” methods and examples
+## ~“Tasks” methods and examples~
 
 * ~Get tasks~
 * ~Create a new task~
@@ -18,7 +20,7 @@
 * ~Reopen a task~
 * ~Delete a task~
 
-## “Comments” methods and examples
+## ~“Comments” methods and examples~
 
 * ~Get all comments~
 * ~Create a new comment~
@@ -26,10 +28,10 @@
 * ~Update a comment~
 * ~Delete a comment~
 
-## “Labels” methods and examples
+## [“Labels” methods and examples](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels#labels-methods-and-examples)
 
-* Get all labels
-* Create a new label
-* Get a label
-* Update a label
-* Delete a label
+* [Get all labels](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels#get-all-labels)
+* [Create a new label](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels#create-a-new-label)
+* [Get a label](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels#get-a-label)
+* [Update a label](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels#update-actually-rename-a-label)
+* [Delete a label](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels#delete-a-label)
