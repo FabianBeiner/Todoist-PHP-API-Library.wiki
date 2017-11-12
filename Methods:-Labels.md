@@ -56,7 +56,7 @@ $label = $Todoist->getLabel('555888999');
 
 Example result:
 ```
-print_r($project);print_r($label);
+print_r($label);
 
 stdClass Object
 (
@@ -70,12 +70,12 @@ stdClass Object
 
 ## Update _(actually rename…)_ a label
 ```php
-$Todoist->updateProject('555888999', 'New Label Name');
+$Todoist->updateLabel('555888999', 'New Label Name');
 ```
 
 Example result:
 ```
-print_r($Todoist->renameLabel('555888999', 'New Label Name'));
+print_r($Todoist->updateLabel('555888999', 'New Label Name'));
 
 1
 ```
