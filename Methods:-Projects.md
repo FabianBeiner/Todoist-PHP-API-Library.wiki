@@ -1,18 +1,21 @@
 # “Projects” methods and examples
 
 ## Get all projects
+Method:
+```php
+getAllProjects();
+```
+
+Example:
 ```php
 $allProjects = $Todoist->getAllProjects();
-```
-
-Example result:
-```
 print_r($allProjects);
 
+Array
 (
     [0] => stdClass Object
         (
-            [id] => 123456789
+            [id] => 2168427835
             [name] => Inbox
             [order] => 0
             [indent] => 1
@@ -21,33 +24,69 @@ print_r($allProjects);
 
     [1] => stdClass Object
         (
-            [id] => 987654321
-            [name] => Project
+            [id] => 2168427836
+            [name] => Personal
             [order] => 1
             [indent] => 1
             [comment_count] => 0
         )
 
-    …
+    [2] => stdClass Object
+        (
+            [id] => 2168427838
+            [name] => Work
+            [order] => 2
+            [indent] => 1
+            [comment_count] => 0
+        )
+
+    [3] => stdClass Object
+        (
+            [id] => 2168427837
+            [name] => Shopping
+            [order] => 3
+            [indent] => 1
+            [comment_count] => 1
+        )
+
+    [4] => stdClass Object
+        (
+            [id] => 2168428146
+            [name] => Groceries
+            [order] => 4
+            [indent] => 2
+            [comment_count] => 0
+        )
+
+    [5] => stdClass Object
+        (
+            [id] => 2168428192
+            [name] => Clothes
+            [order] => 5
+            [indent] => 2
+            [comment_count] => 0
+        )
 )
 ```
 
 ---
 
 ## Create a new project
+Method:
 ```php
-$createProject = $Todoist->createProject('Example Project');
+createProject($name);
 ```
 
-Example result:
-```
+Example:
+```php
+$createProject = $Todoist->createProject('Example Project');
 print_r($createProject);
 
 stdClass Object
 (
-    [id] => 123454321
+    [id] => 2168428901
     [name] => Example Project
-    [order] => 2
+    [order] => 10
     [indent] => 1
     [comment_count] => 0
 )
@@ -56,34 +95,38 @@ stdClass Object
 ---
 
 ## Get a project
+Method:
 ```php
-$project = $Todoist->getProject('123454321');
+getProject($projectId);
 ```
 
-Example result:
-```
+Example:
+```php
+$project = $Todoist->getProject('2168427837');
 print_r($project);
 
 stdClass Object
 (
-    [id] => 123454321
-    [name] => Example Project
-    [order] => 2
+    [id] => 2168427837
+    [name] => Shopping
+    [order] => 3
     [indent] => 1
-    [comment_count] => 0
+    [comment_count] => 1
 )
 ```
 
 ---
 
 ## Update _(actually rename…)_ a project
+Method:
 ```php
-$Todoist->updateProject('123454321', 'New Project Name');
+updateProject($projectId, $name); // also renameProject($projectId, $name);
 ```
 
-Example result:
-```
-print_r($Todoist->updateProject('123454321', 'New Project Name'));
+Example:
+```php
+$success = $Todoist->updateProject('2168428901', 'Example Project Renamed');
+print_r($success);
 
 1
 ```
@@ -91,13 +134,15 @@ print_r($Todoist->updateProject('123454321', 'New Project Name'));
 ---
 
 ## Delete a project
+Method:
 ```php
-$Todoist->deleteProject('123454321');
+deleteProject($projectId);
 ```
 
-Example result:
-```
-print_r($Todoist->deleteProject('123454321'));
+Example:
+```php
+$success = $Todoist->deleteProject('2168428901')
+print_r($success);
 
 1
 ```
