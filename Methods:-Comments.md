@@ -52,3 +52,57 @@ stdClass Object
     [content] => But I got money!
 )
 ```
+
+---
+
+## Get a comment
+Method:
+```php
+getComment($commentId);
+```
+
+Example:
+```php
+$comment = $Todoist->getComment('2214942717');
+print_r($comment);
+
+stdClass Object
+(
+    [id] => 2214942717
+    [project_id] => 2168427837
+    [posted] => 2017-11-15T19:17:50Z
+    [content] => But I got money!
+)
+```
+
+---
+
+## Update a comment
+Method:
+```php
+updateComment($commentId, $content);
+```
+
+Example:
+```php
+$success = $Todoist->updateComment('2214942717', 'OK OK. I got _some_ money.');
+print_r($success);
+
+1
+```
+
+---
+
+## Delete a comment
+Method:
+```php
+deleteComment($commentId);
+```
+
+Example:
+```php
+$success = $Todoist->deleteComment('2214942717');
+print_r($success);
+
+1
+```
