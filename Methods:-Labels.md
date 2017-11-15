@@ -1,47 +1,50 @@
 # “Labels” methods and examples
 
 ## Get all labels
+Method:
+```php
+getAllLabels();
+```
+
+Example:
 ```php
 $allLabels = $Todoist->getAllLabels();
-```
-
-Example result:
-```
 print_r($allLabels);
 
+Array
 (
     [0] => stdClass Object
         (
-            [id] => 12121212
-            [name] => LabelName
+            [id] => 2148896065
+            [name] => Urgent
             [order] => 1
         )
 
     [1] => stdClass Object
         (
-            [id] => 34343434
-            [name] => Another_Label
+            [id] => 2148896066
+            [name] => Someday
             [order] => 2
         )
-
-    …
 )
 ```
 
 ---
 
 ## Create a new label
+Method:
 ```php
-$createLabel = $Todoist->createLabel('Example Label');
+createLabel($name);
 ```
 
-Example result:
-```
+Example:
+```php
+$createLabel = $Todoist->createLabel('Example Label');
 print_r($createLabel);
 
 stdClass Object
 (
-    [id] => 555888999
+    [id] => 2148896073
     [name] => Example_Label
     [order] => 3
 )
@@ -50,17 +53,19 @@ stdClass Object
 ---
 
 ## Get a label
+Method:
 ```php
-$label = $Todoist->getLabel('555888999');
+getLabel($labelId);
 ```
 
-Example result:
-```
+Example:
+```php
+$label = $Todoist->getLabel('2148896073');
 print_r($label);
 
 stdClass Object
 (
-    [id] => 555888999
+    [id] => 2148896073
     [name] => Example_Label
     [order] => 3
 )
@@ -69,13 +74,15 @@ stdClass Object
 ---
 
 ## Update _(actually rename…)_ a label
+Method:
 ```php
-$Todoist->updateLabel('555888999', 'New Label Name');
+updateLabel($labelId, $name); // also renameLabel($labelId, $name);
 ```
 
-Example result:
-```
-print_r($Todoist->updateLabel('555888999', 'New Label Name'));
+Example:
+```php
+$success = $Todoist->updateLabel('2148896073', 'New Label Name');
+print_r($success);
 
 1
 ```
@@ -83,13 +90,15 @@ print_r($Todoist->updateLabel('555888999', 'New Label Name'));
 ---
 
 ## Delete a label
+Method:
 ```php
-$Todoist->deleteLabel('555888999');
+deleteLabel($labelId);
 ```
 
-Example result:
-```
-print_r($Todoist->deleteLabel('555888999'));
+Example:
+```php
+$success = $Todoist->deleteLabel($2148896073);
+print_r($success);
 
 1
 ```
