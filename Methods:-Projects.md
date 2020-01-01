@@ -8,88 +8,65 @@ getAllProjects();
 
 Example:
 ```php
-$allProjects = $Todoist->getAllProjects();
-print_r($allProjects);
+var_dump($Todoist->getAllProjects());
 
-Array
-(
-    [0] => stdClass Object
-        (
-            [id] => 2168427835
-            [name] => Inbox
-            [order] => 0
-            [indent] => 1
-            [comment_count] => 0
-        )
-
-    [1] => stdClass Object
-        (
-            [id] => 2168427836
-            [name] => Personal
-            [order] => 1
-            [indent] => 1
-            [comment_count] => 0
-        )
-
-    [2] => stdClass Object
-        (
-            [id] => 2168427838
-            [name] => Work
-            [order] => 2
-            [indent] => 1
-            [comment_count] => 0
-        )
-
-    [3] => stdClass Object
-        (
-            [id] => 2168427837
-            [name] => Shopping
-            [order] => 3
-            [indent] => 1
-            [comment_count] => 1
-        )
-
-    [4] => stdClass Object
-        (
-            [id] => 2168428146
-            [name] => Groceries
-            [order] => 4
-            [indent] => 2
-            [comment_count] => 0
-        )
-
-    [5] => stdClass Object
-        (
-            [id] => 2168428192
-            [name] => Clothes
-            [order] => 5
-            [indent] => 2
-            [comment_count] => 0
-        )
-)
+array (size=6)
+  0 => 
+    array (size=3)
+      'id' => int 2168427835
+      'name' => string 'Inbox' (length=5)
+      'comment_count' => int 0
+  1 => 
+    array (size=4)
+      'id' => int 2168427836
+      'order' => int 1
+      'name' => string 'Personal' (length=8)
+      'comment_count' => int 0
+  2 => 
+    array (size=4)
+      'id' => int 2168427838
+      'order' => int 2
+      'name' => string 'Work' (length=4)
+      'comment_count' => int 0
+  3 => 
+    array (size=4)
+      'id' => int 2168427837
+      'order' => int 3
+      'name' => string 'Shopping' (length=8)
+      'comment_count' => int 2
+  4 => 
+    array (size=5)
+      'id' => int 2168428146
+      'parent' => int 2168427837
+      'order' => int 1
+      'name' => string 'Groceries' (length=9)
+      'comment_count' => int 0
 ```
-
----
 
 ## Create a new project
 Method:
 ```php
-createProject($name);
+createProject(string $projectName, [int $parentProjectId]);
 ```
 
 Example:
 ```php
-$createProject = $Todoist->createProject('Example Project');
-print_r($createProject);
+var_dump($Todoist->createProject('Parent Project'));
 
-stdClass Object
-(
-    [id] => 2168428901
-    [name] => Example Project
-    [order] => 10
-    [indent] => 1
-    [comment_count] => 0
-)
+array (size=4)
+  'id' => int 2225756897
+  'order' => int 4
+  'name' => string 'Parent Project' (length=14)
+  'comment_count' => int 0
+
+var_dump($Todoist->createProject('Child Project', 2225756897));
+
+array (size=5)
+  'id' => int 2225756937
+  'parent' => int 2225756897
+  'order' => int 1
+  'name' => string 'Child Project' (length=13)
+  'comment_count' => int 0
 ```
 
 ---
@@ -97,38 +74,38 @@ stdClass Object
 ## Get a project
 Method:
 ```php
-getProject($projectId);
+getProject(int $projectId)
 ```
 
 Example:
 ```php
-$project = $Todoist->getProject('2168427837');
-print_r($project);
+var_dump($Todoist->getProject(2225756897));
 
-stdClass Object
-(
-    [id] => 2168427837
-    [name] => Shopping
-    [order] => 3
-    [indent] => 1
-    [comment_count] => 1
-)
+array (size=4)
+  'id' => int 2225756897
+  'order' => int 4
+  'name' => string 'Parent Project' (length=14)
+  'comment_count' => int 0
 ```
 
 ---
 
-## Update _(actually rename…)_ a project
+## Update a project.
 Method:
 ```php
-updateProject($projectId, $name); // also renameProject($projectId, $name);
+updateProject(int $projectId, string $newProjectName) 
+```
+
+Method alias:
+```php
+renameProject(int $projectId, string $newProjectName)
 ```
 
 Example:
 ```php
-$success = $Todoist->updateProject('2168428901', 'Example Project Renamed');
-print_r($success);
+var_dump($Todoist->updateProject(2225756897, 'New Name'));
 
-1
+boolean true
 ```
 
 ---
@@ -136,13 +113,12 @@ print_r($success);
 ## Delete a project
 Method:
 ```php
-deleteProject($projectId);
+deleteProject(int $projectId)
 ```
 
 Example:
 ```php
-$success = $Todoist->deleteProject('2168428901')
-print_r($success);
+var_dump($Todoist->deleteProject(2225756897));
 
-1
+boolean true
 ```
