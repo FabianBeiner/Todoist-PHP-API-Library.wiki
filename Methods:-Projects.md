@@ -90,7 +90,7 @@ array (size=4)
 
 ---
 
-## Update a project.
+## Update a project
 Method:
 ```php
 updateProject(int $projectId, string $newProjectName) 
