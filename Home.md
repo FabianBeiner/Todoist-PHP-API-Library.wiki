@@ -1,24 +1,32 @@
 # Todoist PHP API Library – Wiki
 
-_~Strike through text~ means it has yet to be implemented._
+**This Wiki contains all available methods and related examples. Please check out the official documentation at https://developer.todoist.com/rest/v1/, which includes a lot of optional parameters you could use.**
 
 ## [“Projects” methods and examples](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects#projects-methods-and-examples)
 
 * [Get all projects](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects#get-all-projects)
 * [Create a new project](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects#create-a-new-project)
 * [Get a project](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects#get-a-project)
-* [Update a project](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects#update-actually-rename-a-project)
+* [Update a project](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects#update-a-project)
 * [Delete a project](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects#delete-a-project)
 
-## ~“Tasks” methods and examples~
+## [“Sections” methods and examples](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Sections)
 
-* ~Get tasks~
-* ~Create a new task~
-* ~Get a task~
-* ~Update a task~
-* ~Close a task~
-* ~Reopen a task~
-* ~Delete a task~
+* [Get all sections](#)
+* [Create a new section](#)
+* [Get a single section](#)
+* [Update a section](#)
+* [Delete a section](#)
+
+## [“Tasks” methods and examples](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Tasks)
+
+* [Get active tasks](#)
+* [Create a new task](#)
+* [Get an active task](#)
+* [Update a task](#)
+* [Close a task](#)
+* [Reopen a task](#)
+* [Delete a task](#)
 
 ## [“Comments” methods and examples](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Comments#comments-methods-and-examples)
 
@@ -33,5 +41,5 @@ _~Strike through text~ means it has yet to be implemented._
 * [Get all labels](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels#get-all-labels)
 * [Create a new label](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels#create-a-new-label)
 * [Get a label](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels#get-a-label)
-* [Update a label](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels#update-actually-rename-a-label)
+* [Update a label](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels#update-a-label)
 * [Delete a label](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels#delete-a-label)
