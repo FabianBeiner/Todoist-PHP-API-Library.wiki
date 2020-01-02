@@ -10,7 +10,7 @@ Example:
 ```php
 var_dump($Todoist->getAllProjects());
 
-array (size=6)
+array (size=7)
   0 => 
     array (size=3)
       'id' => int 2168427835
@@ -28,42 +28,29 @@ array (size=6)
       'order' => int 2
       'name' => string 'Work' (length=4)
       'comment_count' => int 0
-  3 => 
-    array (size=4)
-      'id' => int 2168427837
-      'order' => int 3
-      'name' => string 'Shopping' (length=8)
-      'comment_count' => int 2
-  4 => 
-    array (size=5)
-      'id' => int 2168428146
-      'parent' => int 2168427837
-      'order' => int 1
-      'name' => string 'Groceries' (length=9)
-      'comment_count' => int 0
 ```
 
 ## Create a new project
 Method:
 ```php
-createProject(string $projectName, [int $parentProjectId]);
+createProject(string $projectName, [array $optionalParameters])
 ```
 
 Example:
 ```php
-var_dump($Todoist->createProject('Parent Project'));
+var_dump($Todoist->createProject('Example Project'));
 
 array (size=4)
-  'id' => int 2225756897
-  'order' => int 4
-  'name' => string 'Parent Project' (length=14)
+  'id' => int 2225813386
+  'order' => int 5
+  'name' => string 'Example Project' (length=15)
   'comment_count' => int 0
-
-var_dump($Todoist->createProject('Child Project', 2225756897));
+  
+var_dump($Todoist->createProject('Child Project', ['parent' => 2225813386]));
 
 array (size=5)
-  'id' => int 2225756937
-  'parent' => int 2225756897
+  'id' => int 2225813402
+  'parent' => int 2225813386
   'order' => int 1
   'name' => string 'Child Project' (length=13)
   'comment_count' => int 0
@@ -79,12 +66,12 @@ getProject(int $projectId)
 
 Example:
 ```php
-var_dump($Todoist->getProject(2225756897));
+var_dump($Todoist->getProject(2225813386));
 
 array (size=4)
-  'id' => int 2225756897
-  'order' => int 4
-  'name' => string 'Parent Project' (length=14)
+  'id' => int 2225813386
+  'order' => int 5
+  'name' => string 'Example Project' (length=15)
   'comment_count' => int 0
 ```
 
@@ -93,17 +80,12 @@ array (size=4)
 ## Update a project
 Method:
 ```php
-updateProject(int $projectId, string $newProjectName) 
-```
-
-Method alias:
-```php
-renameProject(int $projectId, string $newProjectName)
+updateProject(int $projectId, string $newProjectName)
 ```
 
 Example:
 ```php
-var_dump($Todoist->updateProject(2225756897, 'New Name'));
+var_dump($Todoist->updateProject(2225813386, 'Example Project Renamed'));
 
 boolean true
 ```
@@ -118,7 +100,7 @@ deleteProject(int $projectId)
 
 Example:
 ```php
-var_dump($Todoist->deleteProject(2225756897));
+var_dump($Todoist->deleteProject(2225813386));
 
 boolean true
 ```
