@@ -73,7 +73,7 @@ stdClass Object
 
 ---
 
-## Update _(actually rename…)_ a label
+## Update a label
 Method:
 ```php
 updateLabel($labelId, $name); // also renameLabel($labelId, $name);
