@@ -1,32 +1,28 @@
 # “Labels” methods and examples
 
+**Labels are a Premium feature by Todoist.**
+
 ## Get all labels
 Method:
 ```php
-getAllLabels();
+getAllLabels()
 ```
 
 Example:
 ```php
-$allLabels = $Todoist->getAllLabels();
-print_r($allLabels);
+var_dump($Todoist->getAllLabels());
 
-Array
-(
-    [0] => stdClass Object
-        (
-            [id] => 2148896065
-            [name] => Urgent
-            [order] => 1
-        )
-
-    [1] => stdClass Object
-        (
-            [id] => 2148896066
-            [name] => Someday
-            [order] => 2
-        )
-)
+array (size=2)
+  0 => 
+    array (size=3)
+      'id' => int 2148896065
+      'name' => string 'Tomorrow' (length=8)
+      'order' => int 1
+  1 => 
+    array (size=3)
+      'id' => int 2148896066
+      'name' => string 'Someday' (length=7)
+      'order' => int 2
 ```
 
 ---
@@ -34,20 +30,17 @@ Array
 ## Create a new label
 Method:
 ```php
-createLabel($name);
+createLabel(string $labelName, [array $optionalParameters])
 ```
 
 Example:
 ```php
-$createLabel = $Todoist->createLabel('Example Label');
-print_r($createLabel);
+var_dump($Todoist->createLabel('Another Label'));
 
-stdClass Object
-(
-    [id] => 2148896073
-    [name] => Example_Label
-    [order] => 3
-)
+array (size=3)
+  'id' => int 2153820097
+  'name' => string 'Another_Label' (length=13)
+  'order' => int 26
 ```
 
 ---
@@ -55,20 +48,17 @@ stdClass Object
 ## Get a label
 Method:
 ```php
-getLabel($labelId);
+getLabel(int $labelId)
 ```
 
 Example:
 ```php
-$label = $Todoist->getLabel('2148896073');
-print_r($label);
+var_dump($Todoist->getLabel(2153820097));
 
-stdClass Object
-(
-    [id] => 2148896073
-    [name] => Example_Label
-    [order] => 3
-)
+array (size=3)
+  'id' => int 2153820097
+  'name' => string 'Another_Label' (length=13)
+  'order' => int 26
 ```
 
 ---
@@ -76,15 +66,14 @@ stdClass Object
 ## Update a label
 Method:
 ```php
-updateLabel($labelId, $name); // also renameLabel($labelId, $name);
+updateLabel(int $labelId, string $newLabelName)
 ```
 
 Example:
 ```php
-$success = $Todoist->updateLabel('2148896073', 'New Label Name');
-print_r($success);
+var_dump($Todoist->updateLabel(2153820097, 'New Name Label'));
 
-1
+boolean
 ```
 
 ---
@@ -92,13 +81,12 @@ print_r($success);
 ## Delete a label
 Method:
 ```php
-deleteLabel($labelId);
+deleteLabel(int $labelId)
 ```
 
 Example:
 ```php
-$success = $Todoist->deleteLabel($2148896073);
-print_r($success);
+var_dump($Todoist->deleteLabel(2153820097));
 
-1
+boolean
 ```
