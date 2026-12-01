@@ -1,1 +1,1 @@
-👋
+👋 [Repository](https://github.com/FabianBeiner/Todoist-PHP-API-Library) · [README](https://github.com/FabianBeiner/Todoist-PHP-API-Library/blob/main/README.md) · [API v1 docs](https://developer.todoist.com/api/v1/) · [Migration guide](https://github.com/FabianBeiner/Todoist-PHP-API-Library/blob/main/docs/MIGRATION-3.0.md) · [Issues](https://github.com/FabianBeiner/Todoist-PHP-API-Library/issues)

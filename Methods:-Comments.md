@@ -1,6 +1,12 @@
 # “Comments” methods and examples
 
-> **Version 3.0 (Todoist API v1):** Comment IDs are strings, `attachment` is now `file_attachment`, `posted` is now `posted_at`, and comments no longer return `task_id`/`project_id`. See the [migration guide](https://github.com/FabianBeiner/Todoist-PHP-API-Library/blob/main/docs/MIGRATION-3.0.md).
+> **Version 3.x (Todoist API v1):** Comment IDs are strings, `attachment` is now `file_attachment`, `posted` is now `posted_at`, and comments no longer return `task_id`/`project_id`. See the [migration guide](https://github.com/FabianBeiner/Todoist-PHP-API-Library/blob/main/docs/MIGRATION-3.0.md).
+
+## Validation
+
+- An invalid `$commentType` throws `InvalidArgumentException`.
+- Invalid comment, task, or project IDs return `false` without sending a request.
+- Empty or whitespace-only comment content returns `false` without sending a request.
 
 ## Get all comments
 

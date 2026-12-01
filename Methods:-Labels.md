@@ -1,8 +1,13 @@
 # “Labels” methods and examples
 
-> **Version 3.0 (Todoist API v1):** Label IDs are strings, `order_key` is new, and update methods accept an optional parameter array. See the [migration guide](https://github.com/FabianBeiner/Todoist-PHP-API-Library/blob/main/docs/MIGRATION-3.0.md).
+> **Version 3.x (Todoist API v1):** Label IDs are strings, `order_key` is new, and update methods accept an optional parameter array. See the [migration guide](https://github.com/FabianBeiner/Todoist-PHP-API-Library/blob/main/docs/MIGRATION-3.0.md).
 
 **Labels are a Premium feature by Todoist.**
+
+## Validation
+
+- Invalid label IDs return `false` without sending a request.
+- Empty or whitespace-only label names and shared-label names return `false` without sending a request.
 
 ## Get all labels
 

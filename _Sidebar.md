@@ -1,0 +1,7 @@
+- [Home](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Home)
+- [Tasks](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Tasks)
+- [Projects](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects)
+- [Sections](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Sections)
+- [Comments](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Comments)
+- [Labels](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Labels)
+- [Errors and validation](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Errors-and-validation)

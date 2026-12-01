@@ -1,6 +1,11 @@
 # “Projects” methods and examples
 
-> **Version 3.0 (Todoist API v1):** Project IDs are strings, `order` is now `child_order`, and `comment_count`/`url` are gone. See the [migration guide](https://github.com/FabianBeiner/Todoist-PHP-API-Library/blob/main/docs/MIGRATION-3.0.md).
+> **Version 3.x (Todoist API v1):** Project IDs are strings, `order` is now `child_order`, and `comment_count`/`url` are gone. See the [migration guide](https://github.com/FabianBeiner/Todoist-PHP-API-Library/blob/main/docs/MIGRATION-3.0.md).
+
+## Validation
+
+- Invalid project IDs return `false` without sending a request.
+- Empty or whitespace-only project names return `false` without sending a request.
 
 ## Get all projects
 
@@ -91,3 +96,20 @@ Example:
 $success = $Todoist->deleteProject('2225813386');
 // true on success; throws TodoistException on an HTTP error.
 ```
+
+---
+
+## Get all collaborators
+
+Method:
+```php
+getAllCollaborators(string $projectId);
+```
+
+Example:
+```php
+$collaborators = $Todoist->getAllCollaborators('2225813386');
+// [['id' => '...', 'name' => '...', 'email' => '...'], ...]
+```
+
+Returns all pages as one flat array. An invalid project ID returns `false` without sending a request.
