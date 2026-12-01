@@ -1,6 +1,9 @@
 # “Projects” methods and examples
 
+> **Version 3.0 (Todoist API v1):** Project IDs are strings, `order` is now `child_order`, and `comment_count`/`url` are gone. See the [migration guide](https://github.com/FabianBeiner/Todoist-PHP-API-Library/blob/main/docs/MIGRATION-3.0.md).
+
 ## Get all projects
+
 Method:
 ```php
 getAllProjects();
@@ -8,99 +11,83 @@ getAllProjects();
 
 Example:
 ```php
-var_dump($Todoist->getAllProjects());
+$projects = $Todoist->getAllProjects();
 
-array (size=7)
-  0 => 
-    array (size=3)
-      'id' => int 2168427835
-      'name' => string 'Inbox' (length=5)
-      'comment_count' => int 0
-  1 => 
-    array (size=4)
-      'id' => int 2168427836
-      'order' => int 1
-      'name' => string 'Personal' (length=8)
-      'comment_count' => int 0
-  2 => 
-    array (size=4)
-      'id' => int 2168427838
-      'order' => int 2
-      'name' => string 'Work' (length=4)
-      'comment_count' => int 0
+// All pages are returned as a flat array. IDs are strings.
+// [
+//   [
+//     'id' => '2168427835',
+//     'name' => 'Inbox',
+//     'inbox_project' => true,
+//     'child_order' => 0,
+//     ...
+//   ],
+// ]
 ```
 
 ## Create a new project
+
 Method:
 ```php
-createProject(string $projectName, [array $optionalParameters])
+createProject(string $projectName, array $optionalParameters = []);
 ```
 
 Example:
 ```php
-var_dump($Todoist->createProject('Example Project'));
+$project = $Todoist->createProject('Example Project');
+// ['id' => '2225813386', 'name' => 'Example Project', 'child_order' => 5, ...]
 
-array (size=4)
-  'id' => int 2225813386
-  'order' => int 5
-  'name' => string 'Example Project' (length=15)
-  'comment_count' => int 0
-  
-var_dump($Todoist->createProject('Child Project', ['parent' => 2225813386]));
-
-array (size=5)
-  'id' => int 2225813402
-  'parent' => int 2225813386
-  'order' => int 1
-  'name' => string 'Child Project' (length=13)
-  'comment_count' => int 0
+$child = $Todoist->createProject('Child Project', ['parent_id' => '2225813386']);
+// JSON body: ['name' => 'Child Project', 'parent_id' => '2225813386']
 ```
+
+Optional parameters are passed through to the API v1 create-project body. See the [API v1 documentation](https://developer.todoist.com/api/v1/) for `description`, `color`, `icon`, `is_favorite`, `view_style`, and `workspace_id`.
 
 ---
 
 ## Get a project
+
 Method:
 ```php
-getProject(int $projectId)
+getProject(string $projectId);
 ```
 
 Example:
 ```php
-var_dump($Todoist->getProject(2225813386));
-
-array (size=4)
-  'id' => int 2225813386
-  'order' => int 5
-  'name' => string 'Example Project' (length=15)
-  'comment_count' => int 0
+$project = $Todoist->getProject('2225813386');
+// ['id' => '2225813386', 'name' => 'Example Project', 'child_order' => 5, ...]
 ```
+
+The response is a personal or workspace project, as returned by API v1.
 
 ---
 
 ## Update a project
+
 Method:
 ```php
-updateProject(int $projectId, string $newProjectName)
+updateProject(string $projectId, array $optionalParameters = []);
 ```
 
 Example:
 ```php
-var_dump($Todoist->updateProject(2225813386, 'Example Project Renamed'));
-
-boolean true
+$project = $Todoist->updateProject('2225813386', ['name' => 'Example Project Renamed']);
+// Returns the updated project array.
 ```
+
+Optional parameters are passed through. The API v1 update body accepts `name`, `description`, `color`, `icon`, `is_favorite`, `view_style`, `child_order`, `is_collapsed`, and `folder_id`.
 
 ---
 
 ## Delete a project
+
 Method:
 ```php
-deleteProject(int $projectId)
+deleteProject(string $projectId);
 ```
 
 Example:
 ```php
-var_dump($Todoist->deleteProject(2225813386));
-
-boolean true
+$success = $Todoist->deleteProject('2225813386');
+// true on success; throws TodoistException on an HTTP error.
 ```

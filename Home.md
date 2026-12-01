@@ -1,6 +1,8 @@
 # Todoist PHP API Library – Wiki
 
-**This Wiki contains all available methods and related examples. Please check out the official documentation at https://developer.todoist.com/rest/v1/, which includes a lot of optional parameters you could use.**
+> **Version 3.0 (Todoist API v1):** This library now uses the unified Todoist API v1. See the [migration guide](https://github.com/FabianBeiner/Todoist-PHP-API-Library/blob/main/docs/MIGRATION-3.0.md) for changed field names, pagination, error handling, and removed fields.
+
+**This Wiki contains all available methods and related examples. Please check out the [official API v1 documentation](https://developer.todoist.com/api/v1/), which includes the optional parameters you can use.**
 
 ## [“Projects” methods and examples](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Projects#projects-methods-and-examples)
 
@@ -12,21 +14,21 @@
 
 ## [“Sections” methods and examples](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Sections)
 
-* [Get all sections](#)
-* [Create a new section](#)
-* [Get a single section](#)
-* [Update a section](#)
-* [Delete a section](#)
+* [Get all sections](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Sections)
+* [Create a new section](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Sections)
+* [Get a single section](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Sections)
+* [Update a section](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Sections)
+* [Delete a section](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Sections)
 
 ## [“Tasks” methods and examples](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Tasks)
 
-* [Get active tasks](#)
-* [Create a new task](#)
-* [Get an active task](#)
-* [Update a task](#)
-* [Close a task](#)
-* [Reopen a task](#)
-* [Delete a task](#)
+* [Get active tasks](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Tasks)
+* [Create a new task](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Tasks)
+* [Get an active task](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Tasks)
+* [Update a task](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Tasks)
+* [Close a task](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Tasks)
+* [Reopen a task](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Tasks)
+* [Delete a task](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Tasks)
 
 ## [“Comments” methods and examples](https://github.com/FabianBeiner/Todoist-PHP-API-Library/wiki/Methods:-Comments#comments-methods-and-examples)
 
